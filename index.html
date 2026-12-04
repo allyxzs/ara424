@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111d"><meta name="description" content="Investigue alegações, compare perspectivas e veja o que as fontes realmente dizem.">
+  <title>ARA 424 — Verificador de consenso</title><link rel="icon" href="/assets/ara424-logo.png"><link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="ARA 424 início"><span class="brand-mark"><img src="/assets/ara424-logo.png" alt="ARA 424"></span><span class="brand-copy"><b>ARA <em>424</em></b><small>FACT CHECK STUDIO</small></span></a>
+    <div class="side-label">ESPAÇO DE TRABALHO</div>
+    <button class="nav-item active" id="nav-investigate"><span class="nav-icon">⌕</span><span>Investigar alegação</span><kbd>⌘ K</kbd></button>
+    <button class="nav-item" id="nav-saved"><span class="nav-icon">▣</span><span>Investigações salvas</span><span class="nav-count">0</span></button>
+    <div class="side-label side-label-gap">COLEÇÕES</div>
+    <button class="collection"><i class="dot dot-teal"></i> Ciência & saúde</button>
+    <button class="collection"><i class="dot dot-orange"></i> Sociedade</button>
+    <button class="collection"><i class="dot dot-purple"></i> Tecnologia</button>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-note"><span class="note-icon">✳</span><div><b>Contexto importa.</b><p>Consenso não substitui a leitura das evidências.</p></div></div>
+    <div class="profile"><div class="avatar">A</div><div><b>Analista</b><small>Plano local</small></div><span class="more">···</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><b>Nova investigação</b></div><div class="top-actions"><span class="live-pill"><i></i><span id="mode-label">MODO DEMONSTRAÇÃO</span></span><button class="icon-button" title="Ajuda" id="help-button">?</button></div></header>
+    <div class="content">
+      <div class="hero-row"><div><div class="eyebrow"><span class="spark">✳</span> ANÁLISE DE ALEGAÇÕES <span class="eyebrow-line"></span></div><h1>O que as evidências <span>realmente dizem?</span></h1><p class="hero-sub">Compare fontes, explore argumentos divergentes e entenda o grau de evidência por trás de uma afirmação.</p></div><div class="hero-orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">A<span>↔</span></div><i class="orbit-dot dot-a"></i><i class="orbit-dot dot-b"></i><i class="orbit-dot dot-c"></i></div></div>
+      <section class="search-card"><div class="search-top"><div class="search-icon">⌕</div><div><b>Qual alegação você quer investigar?</b><small>Escreva uma afirmação específica. Perguntas abertas podem gerar resultados menos precisos.</small></div><span class="step-label">01 <span>/ 03</span></span></div><form id="research-form"><div class="input-wrap"><input id="claim-input" maxlength="500" placeholder="Ex.: A atividade humana está aquecendo o planeta?" autocomplete="off" aria-label="Alegação para investigar"><span class="input-counter"><span id="char-count">0</span>/500</span><button type="submit" class="search-button"><span>Investigar</span><span class="button-arrow">↗</span></button></div><div class="search-foot"><span><i class="lock-icon">⌑</i> Sua pesquisa permanece neste dispositivo</span><button type="button" class="example-link" id="example-button">Usar exemplo demonstrativo <span>↗</span></button></div></form></section>
+      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+      <section class="results" id="results" aria-live="polite">
+        <div class="result-heading"><div><div class="section-kicker">RELATÓRIO DE EVIDÊNCIAS <span class="fresh-tag"><i></i><span id="report-mode">DEMONSTRAÇÃO</span></span></div><h2 id="result-claim">A atividade humana está aquecendo o planeta?</h2><p class="report-meta">Análise de exemplo <span>·</span> fontes institucionais <span>·</span> <span id="result-time">Snapshot demonstrativo</span></p></div><div class="result-actions"><button class="action-button" id="save-button"><span>＋</span> Salvar</button><button class="action-button square" id="copy-button" title="Copiar resumo">⧉</button><button class="action-button square" id="share-button" title="Compartilhar">↗</button></div></div>
+        <div class="consensus-grid"><article class="consensus-card"><div class="consensus-top"><span class="consensus-label">SÍNTESE DAS FONTES</span><span class="info-dot" title="A síntese é uma leitura heurística, não um cálculo científico de consenso.">i</span></div><div class="consensus-score-row"><div class="score-ring"><svg viewBox="0 0 100 100"><circle class="score-track" cx="50" cy="50" r="42"></circle><circle class="score-progress" cx="50" cy="50" r="42"></circle></svg><div class="score-value"><b id="score-value">86</b><small>/100</small></div></div><div class="score-copy"><strong id="score-label">Evidência convergente</strong><span id="score-description">Fontes institucionais consultadas apoiam a alegação.</span><span class="evidence-pill"><i></i><span id="evidence-grade">EVIDÊNCIA FORTE</span></span></div></div><div class="score-foot"><span>Indicador de convergência</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+          <article class="distribution-card"><div class="consensus-top"><span class="consensus-label">DISTRIBUIÇÃO DE PERSPECTIVAS</span><span class="subtle-label">por fonte encontrada</span></div><div class="distribution-bar"><span class="bar-support" id="bar-support"></span><span class="bar-counter" id="bar-counter"></span><span class="bar-context" id="bar-context"></span></div><div class="distribution-legend"><div><i class="legend-dot support"></i><b id="count-support">2</b><span> A favor</span></div><div><i class="legend-dot counter"></i><b id="count-counter">0</b><span> Contra</span></div><div><i class="legend-dot context"></i><b id="count-context">1</b><span> Contexto</span></div></div><div class="distribution-foot"><span>Fontes analisadas</span><strong id="source-total">03</strong></div></article></div>
+
+        <div class="arguments-head"><div><div class="section-kicker">LEITURA EQUILIBRADA</div><h3>Argumentos encontrados</h3></div><div class="filter-tabs" role="tablist"><button class="filter-tab selected" data-filter="all">Todas <span id="tab-all">3</span></button><button class="filter-tab" data-filter="a_favor">A favor <span id="tab-support">2</span></button><button class="filter-tab" data-filter="contra">Contra <span id="tab-counter">0</span></button><button class="filter-tab" data-filter="contexto">Contexto <span id="tab-context">1</span></button></div></div>
+        <div class="source-list" id="source-list"></div>
+        <div class="methodology"><span class="method-icon">i</span><div><b>Como interpretar esta análise</b><p>A classificação automática usa título e resumo indexado; pode errar o sentido de uma fonte. “Evidência” descreve a qualidade aparente e a convergência dos materiais localizados, não uma probabilidade de que a alegação seja verdadeira. Abra as fontes e avalie método, data e contexto.</p></div><button id="method-toggle" aria-label="Expandir metodologia">⌄</button></div>
+        <footer class="report-footer"><span>ARA 424 <i>·</i> Transparência antes da certeza.</span><span>Relatório gerado localmente <i>·</i> <a href="https://github.com/allyxzs/ara424" target="_blank" rel="noreferrer">GitHub ↗</a></span></footer>
+      </section>
+      <div class="bottom-note"><span>◉</span> Ferramenta de apoio à investigação — não substitui revisão especializada.</div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="help-dialog"><button class="dialog-close" id="close-help">×</button><div class="dialog-mark">✳</div><h3>Como funciona</h3><p>O ARA 424 reúne resultados de busca, organiza indícios por perspectiva e apresenta uma síntese transparente. Cada item deve ser conferido na fonte original.</p><p>Sem chave de busca configurada, o projeto abre com um snapshot de demonstração sobre mudanças climáticas. O modo demo não é uma pesquisa atualizada.</p><button class="dialog-ok" id="ok-help">Entendi</button></dialog>
+<script src="/src/app.js" defer></script>
+</body></html>
