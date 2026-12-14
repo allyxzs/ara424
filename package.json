@@ -4,6 +4,12 @@
   "private": true,
   "description": "Pesquisa de alegações com fontes divergentes e avaliação transparente de evidências.",
   "type": "module",
-  "scripts": {"start": "node server.js", "dev": "node server.js"},
-  "engines": {"node": ">=20"}
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

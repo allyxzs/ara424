@@ -10,6 +10,10 @@
   </p>
 </div>
 
+<div align="center">
+  <img src="docs/demo.gif" alt="Demonstração animada do ARA 424" width="820">
+</div>
+
 O **ARA 424** organiza resultados de busca em perspectivas **a favor**, **contra** e **contexto**, mostrando as fontes originais e uma síntese visual. A interface deixa explícito quando está usando um exemplo demonstrativo ou resultados da web.
 
 > A classificação dos resultados é heurística e pode falhar. O indicador de convergência não é probabilidade de verdade nem substitui revisão especializada. Sempre abra e leia as fontes.
@@ -19,12 +23,6 @@ O **ARA 424** organiza resultados de busca em perspectivas **a favor**, **contra
 <div align="center">
   <img src="docs/screenshots/dashboard.png" alt="Painel de análise do ARA 424" width="920">
   <br><sub>Painel principal com relatório demonstrativo e fontes abertas.</sub>
-</div>
-
-### Demonstração da interface
-
-<div align="center">
-  <img src="docs/demo.gif" alt="Demonstração animada do ARA 424" width="820">
 </div>
 
 ## O que já está no MVP
@@ -57,10 +55,24 @@ ara424/
 │   ├── app.js
 │   └── styles.css
 ├── public/assets/ara424-logo.png
+├── assets/grafico.svg        # Diagrama do fluxo de análise
+├── tests/server.test.js      # Testes (node:test, sem dependências)
 └── docs/
     ├── demo.gif
     └── screenshots/dashboard.png
 ```
+
+## Arquitetura
+
+![Diagrama do fluxo do ARA 424](assets/grafico.svg)
+
+## Testes
+
+```bash
+npm test
+```
+
+Os testes (`node:test`, sem dependências) sobem o servidor numa porta livre e verificam o painel, o `GET /api/health`, a rejeição de alegação curta, o retorno honesto `503` sem chave Brave e o `404` de rota inexistente. O CI (GitHub Actions, ubuntu-24.04) roda `node --check`, os testes e um smoke do servidor na porta 4240.
 
 ## Como a análise funciona
 
@@ -68,6 +80,8 @@ ara424/
 2. Regras simples avaliam sinais linguísticos no título/resumo para classificar a perspectiva. Ambiguidades ficam em contexto.
 3. O painel resume a distribuição observada entre os resultados encontrados e sinaliza a limitação desse método.
 4. O usuário verifica o texto completo, a metodologia, a data e a independência das fontes originais.
+
+## Limitações
 
 O MVP **não** faz leitura integral de páginas, avaliação por especialistas, deduplicação avançada, nem estima consenso acadêmico por contagem. Resultados de busca refletem indexação e podem omitir perspectivas relevantes.
 
