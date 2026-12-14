@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300" role="img" aria-label="Diagrama do ARA 424: alegação, busca, classificação em perspectivas e painel">
+  <rect width="920" height="300" fill="#08111d"/>
+  <text x="460" y="38" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#e8f1f8">ARA 424 — como a análise flui</text>
+  <g font-family="sans-serif" font-size="14" fill="#e8f1f8" text-anchor="middle">
+    <rect x="30" y="110" width="160" height="80" rx="10" fill="#10233a" stroke="#58dbc1"/>
+    <text x="110" y="143">Alegação</text>
+    <text x="110" y="164" font-size="12" fill="#9fb6c9">digitada no painel</text>
+
+    <rect x="250" y="110" width="180" height="80" rx="10" fill="#10233a" stroke="#58dbc1"/>
+    <text x="340" y="136">Busca (servidor)</text>
+    <text x="340" y="157" font-size="12" fill="#9fb6c9">Brave Search API opcional</text>
+    <text x="340" y="175" font-size="12" fill="#9fb6c9">ou exemplo demonstrativo</text>
+
+    <rect x="490" y="80" width="180" height="140" rx="10" fill="#10233a" stroke="#78c98b"/>
+    <text x="580" y="108">Classificação heurística</text>
+    <text x="580" y="136" fill="#78c98b">● a favor</text>
+    <text x="580" y="160" fill="#e08a8a">● contra</text>
+    <text x="580" y="184" fill="#9fb6c9">● contexto</text>
+
+    <rect x="730" y="110" width="160" height="80" rx="10" fill="#10233a" stroke="#58dbc1"/>
+    <text x="810" y="143">Painel</text>
+    <text x="810" y="164" font-size="12" fill="#9fb6c9">fontes + convergência</text>
+  </g>
+  <g stroke="#58dbc1" stroke-width="2" fill="#58dbc1">
+    <line x1="190" y1="150" x2="244" y2="150"/><polygon points="244,144 256,150 244,156"/>
+    <line x1="430" y1="150" x2="484" y2="150"/><polygon points="484,144 496,150 484,156"/>
+    <line x1="670" y1="150" x2="724" y2="150"/><polygon points="724,144 736,150 724,156"/>
+  </g>
+  <text x="460" y="272" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#9fb6c9">A chave Brave fica só no servidor · a classificação pode falhar — leia as fontes originais</text>
+</svg>
